@@ -1,0 +1,3 @@
+com\example\xmlsearch\XmlSearchApplication.class
+com\example\xmlsearch\service\SearchService.class
+com\example\xmlsearch\controller\SearchController.class

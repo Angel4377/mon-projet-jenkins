@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Résultats de recherche</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .article {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+        .article h3 {
+            color: #007bff;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .article p {
+            margin: 8px 0;
+            color: #555;
+        }
+        .article strong {
+            color: #333;
+        }
+        .back-link {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        .back-link:hover {
+            background-color: #0056b3;
+        }
+        .no-results {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📋 Résultats de la Recherche</h2>
+        
+        <div th:if="${error}" class="error-message" style="background-color: #f8d7da; color: #721c24; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #f5c6cb;">
+            <strong>Erreur:</strong> <span th:text="${error}"></span>
+        </div>
+        
+        <div th:if="${#lists.isEmpty(articles) and !error}" class="no-results">
+            <p>Aucun article trouvé pour votre recherche.</p>
+        </div>
+        
+        <div th:each="article : ${articles}" class="article">
+            <h3 th:text="${article.titre}"></h3>
+            <p><strong>👤 Auteur:</strong> <span th:text="${article.auteur}"></span></p>
+            <p><strong>📅 Date:</strong> <span th:text="${article.date}"></span></p>
+            <p><strong>📝 Contenu:</strong> <span th:text="${article.contenu}"></span></p>
+        </div>
+        
+        <a href="/" class="back-link">🔍 Faire une autre recherche</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<articles>
+    <article>
+        <titre>Introduction à XML</titre>
+        <auteur>Jean Dupont</auteur>
+        <date>2024-05-15</date>
+        <contenu>Ce document présente les bases de XML.</contenu>
+    </article>
+    <article>
+        <titre>XPath et ses applications</titre>
+        <auteur>Marie Fall</auteur>
+        <date>2025-01-10</date>
+        <contenu>XPath est un langage puissant.</contenu>
+    </article>
+</articles>
